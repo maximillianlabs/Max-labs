@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body { cursor: none; }
+  ::selection { background: #c9a227; color: #0a0a0a; }
+}
+
+@layer components {
+  .cursor-dot {
+    position: fixed; width: 8px; height: 8px;
+    background: #c9a227; border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    will-change: left, top;
+  }
+  .cursor-ring {
+    position: fixed; width: 36px; height: 36px;
+    border: 1px solid rgba(201,162,39,0.45); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.35s ease, height 0.35s ease, opacity 0.3s ease;
+    will-change: left, top;
+  }
+  .cursor-ring.hovered { width: 58px; height: 58px; opacity: 0.25; }
+
+  .section-label {
+    @apply text-gold text-[10px] font-sans tracking-widest2 uppercase;
+  }
+  .gold-line { width: 36px; height: 1px; background: #c9a227; display: inline-block; }
+  .hr-gold { border: none; border-top: 1px solid rgba(201,162,39,0.15); }
+  .link-underline { position: relative; }
+  .link-underline::after {
+    content: ''; position: absolute; bottom: -2px; left: 0;
+    width: 0; height: 1px; background: currentColor;
+    transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .link-underline:hover::after { width: 100%; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 30s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.gold-shimmer {
+  background: linear-gradient(90deg, #c9a227 0%, #e8c24a 40%, #c9a227 60%, #9e7d1a 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #c9a227; border-radius: 2px; }
